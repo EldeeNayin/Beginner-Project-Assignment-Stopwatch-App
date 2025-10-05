@@ -1,0 +1,321 @@
+/* General styles */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #000000;
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+
+/* Flex container for the top section */
+
+.top-flex {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 15em;
+    margin-bottom: 20px;
+    padding: .2em;
+    background-color: rgb(21, 8, 8);
+    color: #fff;
+}
+
+
+/* Container for the stopwatch */
+
+.container {
+    width: 50%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+
+/* Style for the stopwatch text */
+
+.stopwatch {
+    font-size: 3rem;
+    margin-right: 10px;
+    text-align: center;
+    margin-block-start: .2em;
+    margin-block-end: 1em;
+    font-family: 'Courier New', monospace;
+    font-variant-numeric: tabular-nums;
+    will-change: content, transform;
+}
+
+
+/* Style for the "STOPWATCH APP" text */
+
+.stp {
+    font-size: .9rem;
+    font-weight: bold;
+}
+
+
+/* stop styles (FIXED: Combined redundant declarations) */
+
+#stop {
+    background-color: #ff4500;
+    border-radius: 20em;
+    padding: 0 .1em;
+    border: none;
+    margin-right: 3.5em;
+    font-size: .9rem;
+    /* Ensure the stop button is hidden by default when the page first loads */
+    display: none;
+}
+
+
+/* start styles */
+
+#start {
+    background-color: rgb(41, 125, 41);
+    border-radius: 20em;
+    padding: 0 .1em;
+    border: none;
+    margin-right: 3.5em;
+    font-size: .9rem;
+}
+
+
+/* reset styles */
+
+#reset {
+    background-color: rgb(125, 41, 41);
+    border-radius: 20em;
+    padding: 0 .1em;
+    border: none;
+    font-size: .9rem;
+}
+
+
+/* Button styles */
+
+.buttons img {
+    width: 70px;
+    height: 70px;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    padding: 0 2.5em;
+    transition: 0.3s ease;
+}
+
+
+/* Hover effect for buttons */
+
+.buttons img:hover {
+    transform: scale(1.1);
+    border-radius: 10px;
+}
+
+
+/* Lap container styles */
+
+#lapsContainer {
+    margin-top: .7em;
+    transition: background-color 0.3s, color 0.3s;
+    max-height: 250px;
+    overflow-y: auto;
+    will-change: transform;
+}
+
+
+/* Lap list styles */
+
+#lapsList {
+    list-style-type: none;
+    padding-left: 0;
+    margin: 0;
+    will-change: transform;
+}
+
+
+/* Individual lap item styles */
+
+#lapsList li {
+    margin-bottom: 10px;
+    background-color: #797979;
+    color: #fff;
+    padding: 5px;
+    border-radius: 20px;
+    font-size: 1.1rem;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    border-bottom: none;
+    /* Already setting to none, keep for clarity */
+    padding-bottom: 5px;
+    /* Performance boost */
+    will-change: transform, opacity;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+
+/* Lap button and container styles */
+
+.lap {
+    text-align: center;
+    margin-top: 2em;
+    margin-bottom: 2em;
+}
+
+
+/* Style for the Lap button */
+
+#lapBtn {
+    border: none;
+    border-radius: .5em;
+    background-color: rgb(41, 125, 41);
+    color: #fff;
+    padding: 0.5em 2em;
+    font-size: .9rem;
+}
+
+
+/* Hover effect for the Lap button */
+
+#lapBtn:hover {
+    transform: scale(1.05);
+    background-color: rgb(35, 152, 35);
+    cursor: pointer;
+}
+
+
+/* Style for the Features Implemented section - BASE (Light Mode) */
+
+.features-implemented {
+    background-color: #8a8686;
+    text-align: left;
+    margin-top: 30px;
+    padding: 10px;
+    border-radius: 10px;
+    border-top: 1px solid #ccc;
+    color: #121212;
+    transition: border-top 0.3s, color 0.3s;
+}
+
+.features-implemented h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #333;
+}
+
+
+/* Fix the color of icons in the features list for both themes */
+
+.features-implemented li i {
+    color: #333;
+    /* Default icon color for light mode */
+}
+
+html.dark-mode .features-implemented li i {
+    color: #eee;
+    /* Icon color for dark mode */
+}
+
+
+/* --- Dark Mode Overrides (Consolidated) --- */
+
+html.dark-mode {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+html.dark-mode body {
+    background-color: transparent;
+    color: inherit;
+}
+
+html.dark-mode #lapsContainer {
+    color: #fff;
+}
+
+html.dark-mode #lapsList li {
+    background-color: #444;
+}
+
+html.dark-mode .features-implemented {
+    background-color: #1a1a1a;
+    border-top: 1px solid #444;
+    color: #eee;
+}
+
+html.dark-mode .features-implemented h3 {
+    color: #eee;
+}
+
+
+/* --- Theme Toggle Icon CSS --- */
+
+#themeToggleBtn {
+    cursor: pointer;
+    position: relative;
+    width: 24px;
+    height: 24px;
+}
+
+#themeToggleBtn .fa-sun,
+#themeToggleBtn .fa-moon {
+    color: rgba(255, 140, 0, 1);
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-size: 24px;
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+
+/* By default (light mode), show the sun and hide the moon */
+
+html:not(.dark-mode) .fa-moon {
+    opacity: 0;
+    transform: scale(0);
+}
+
+html:not(.dark-mode) .fa-sun {
+    opacity: 1;
+    transform: scale(1);
+}
+
+
+/* In dark mode, hide the sun and show the moon */
+
+html.dark-mode .fa-sun {
+    opacity: 0;
+    transform: scale(0);
+}
+
+html.dark-mode .fa-moon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+
+/* --- Media Query --- */
+
+@media (max-width: 600px) {
+    .container {
+        width: 90%;
+    }
+    .top-flex {
+        flex-direction: column;
+        gap: 1em;
+    }
+    .buttons img {
+        width: 50px;
+        padding: 0 1em;
+    }
+    .stopwatch {
+        font-size: 2rem;
+    }
+    h3 {
+        font-size: .8rem;
+    }
+}
